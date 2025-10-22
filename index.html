@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animations pour noms longs</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="highlight.js"></script>
+</head>
+<body>
+    <div class="container">
+        <h1>Animations pour Noms Longs (Thème Sombre)</h1>
+        
+        <div class="card">
+            <h2>1. Défilement aller-retour</h2>
+            <div class="demo-container">
+                <div class="name-container scroll-back-and-forth">
+                    <div class="name-wrapper">
+                        <span class="name">Jean-Philippe de la Fontaine-Desrochers</span>
+                    </div>
+                </div>
+            </div>
+            <div class="code-block">
+                <div class="code-block-header">
+                    <div class="code-block-actions">
+                        <button class="toggle-code-btn">Afficher le code</button>
+                        <button class="copy-btn">Copier tout</button>
+                    </div>
+                </div>
+                <div class="code-content collapsed">
+                    <div class="code-lang-wrapper">
+                        <span class="code-lang">CSS</span>
+                        <button class="copy-block-btn">Copier</button>
+                    </div>
+                    <pre><code class="language-css">.name-container {
+    background: #0d1117;
+    border-radius: 6px;
+    padding: 12px 16px;
+    position: relative;
+    overflow: hidden;
+    max-width: 300px;
+    border: 1px solid #30363d;
+}
+
+.name-wrapper {
+    display: inline-block;
+    white-space: nowrap;
+}
+
+.name {
+    color: #c9d1d9;
+    font-size: 16px;
+    font-weight: 500;
+    display: inline-block;
+}
+
+.scroll-back-and-forth .name-wrapper {
+    animation: scroll-back-and-forth 5s ease-in-out infinite;
+}
+
+.scroll-back-and-forth::before,
+.scroll-back-and-forth::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 30px;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.scroll-back-and-forth::before {
+    left: 0;
+    background: linear-gradient(to right, #0d1117, transparent);
+}
+
+.scroll-back-and-forth::after {
+    right: 0;
+    background: linear-gradient(to left, #0d1117, transparent);
+}
+
+@keyframes scroll-back-and-forth {
+    0%, 100% { transform: translateX(0); }
+    45%, 55% { transform: translateX(calc(300px - 100% - 32px)); }
+}</code></pre>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>2. Défilement au survol</h2>
+            <div class="demo-container">
+                <div class="name-container scroll-hover">
+                    <div class="name-wrapper">
+                        <span class="name">Marie-Antoinette Beauchamp-Villeneuve-Dupont</span>
+                    </div>
+                </div>
+            </div>
+            <div class="code-block">
+                <div class="code-block-header">
+                    <div class="code-block-actions">
+                        <button class="toggle-code-btn">Afficher le code</button>
+                        <button class="copy-btn">Copier tout</button>
+                    </div>
+                </div>
+                <div class="code-content collapsed">
+                    <div class="code-lang-wrapper">
+                        <span class="code-lang">CSS</span>
+                        <button class="copy-block-btn">Copier</button>
+                    </div>
+                    <pre><code class="language-css">.scroll-hover .name-wrapper {
+    transform: translateX(0);
+    transition: transform 5s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.scroll-hover:hover .name-wrapper {
+    transform: translateX(calc(300px - 100% - 32px));
+}</code></pre>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>3. Marquee continu</h2>
+            <div class="demo-container">
+                <div class="name-container marquee">
+                    <div class="name-wrapper">
+                        <span class="name">Alexandre Maximilien von Hohenzollern-Sigmaringen</span>
+                    </div>
+                </div>
+            </div>
+            <div class="code-block">
+                <div class="code-block-header">
+                    <div class="code-block-actions">
+                        <button class="toggle-code-btn">Afficher le code</button>
+                        <button class="copy-btn">Copier tout</button>
+                    </div>
+                </div>
+                <div class="code-content collapsed">
+                    <div class="code-lang-wrapper">
+                        <span class="code-lang">CSS</span>
+                        <button class="copy-block-btn">Copier</button>
+                    </div>
+                    <pre><code class="language-css">.marquee .name-wrapper {
+    display: flex;
+    gap: 50px;
+    will-change: transform;
+}</code></pre>
+                    <div class="code-lang-wrapper">
+                        <span class="code-lang">JavaScript</span>
+                        <button class="copy-block-btn">Copier</button>
+                    </div>
+                    <pre><code class="language-javascript">document.querySelectorAll('.marquee').forEach(container => {
+    const wrapper = container.querySelector('.name-wrapper');
+    const nameSpan = wrapper.querySelector('.name');
+    const nameWidth = nameSpan.offsetWidth;
+    const containerWidth = container.offsetWidth;
+
+    if (nameWidth > containerWidth) {
+        const cloneCount = Math.ceil(containerWidth / (nameWidth + 50)) + 1;
+        for (let i = 0; i < cloneCount; i++) {
+            wrapper.appendChild(nameSpan.cloneNode(true));
+        }
+
+        let position = 0;
+        const speed = 0.5;
+
+        function animateMarquee() {
+            position -= speed;
+            const singleElementWidth = nameWidth + 50;
+            if (position <= -singleElementWidth) {
+                position += singleElementWidth;
+            }
+            wrapper.style.transform = `translateX(${position}px)`;
+            requestAnimationFrame(animateMarquee);
+        }
+        animateMarquee();
+    }
+});</code></pre>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>4. Expansion au clic</h2>
+            <div class="demo-container">
+                <div class="name-container expandable">
+                    <div class="name-wrapper">
+                        <span class="name">Catherine-Élisabeth Montmorency-Beaufort-Luxembourg</span>
+                    </div>
+                </div>
+            </div>
+            <div class="expand-action">
+                <button class="expand-toggle">Afficher / Réduire</button>
+            </div>
+            <div class="code-block">
+                <div class="code-block-header">
+                    <div class="code-block-actions">
+                        <button class="toggle-code-btn">Afficher le code</button>
+                        <button class="copy-btn">Copier tout</button>
+                    </div>
+                </div>
+                <div class="code-content collapsed">
+                    <div class="code-lang-wrapper">
+                        <span class="code-lang">CSS</span>
+                        <button class="copy-block-btn">Copier</button>
+                    </div>
+                    <pre><code class="language-css">.expandable {
+    cursor: pointer;
+    max-width: 300px;
+    transition: max-width 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.expandable.expanded {
+    max-width: 100%;
+}</code></pre>
+                    <div class="code-lang-wrapper">
+                        <span class="code-lang">JavaScript</span>
+                        <button class="copy-block-btn">Copier</button>
+                    </div>
+                    <pre><code class="language-javascript">document.querySelectorAll('.expand-toggle').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+        const card = e.target.closest('.card');
+        const expandable = card.querySelector('.expandable');
+        if (!expandable) return;
+        expandable.classList.toggle('expanded');
+    });
+});</code></pre>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>5. Zoom dézoom pour lisibilité</h2>
+            <div class="demo-container">
+                <div class="name-container zoom-out-in">
+                    <div class="name-wrapper">
+                        <span class="name">Anastasia-Victoria von Habsburg-Lothringen-Este</span>
+                    </div>
+                </div>
+            </div>
+            <div class="code-block">
+                <div class="code-block-header">
+                    <div class="code-block-actions">
+                        <button class="toggle-code-btn">Afficher le code</button>
+                        <button class="copy-btn">Copier tout</button>
+                    </div>
+                </div>
+                <div class="code-content collapsed">
+                    <div class="code-lang-wrapper">
+                        <span class="code-lang">CSS</span>
+                        <button class="copy-block-btn">Copier</button>
+                    </div>
+                    <pre><code class="language-css">.zoom-out-in .name-wrapper {
+    transform-origin: left center;
+    will-change: transform;
+}</code></pre>
+                    <div class="code-lang-wrapper">
+                        <span class="code-lang">JavaScript</span>
+                        <button class="copy-block-btn">Copier</button>
+                    </div>
+                    <pre><code class="language-javascript">const zoomContainers = document.querySelectorAll('.zoom-out-in');
+zoomContainers.forEach(container => {
+    const wrapper = container.querySelector('.name-wrapper');
+    const containerWidth = container.offsetWidth - 32;
+    const textWidth = wrapper.offsetWidth;
+    
+    const optimalScale = Math.min(1, containerWidth / textWidth);
+    let scale = 1;
+    let growing = false;
+    
+    function animate() {
+        if (growing) {
+            scale += 0.002;
+            if (scale >= 1) {
+                scale = 1;
+                growing = false;
+                setTimeout(() => growing = true, 2000);
+            }
+        } else {
+            scale -= 0.002;
+            if (scale <= optimalScale) {
+                scale = optimalScale;
+                growing = true;
+                setTimeout(() => growing = false, 2000);
+            }
+        }
+        wrapper.style.transform = `scale(${scale})`;
+        requestAnimationFrame(animate);
+    }
+    animate();
+});</code></pre>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>6. Défilement par vagues</h2>
+            <div class="demo-container">
+                <div class="name-container wave-scroll">
+                    <div class="name-wrapper">
+                        <span class="name">Maximilian-Ferdinand de Bourbon-Condé-Montpensier</span>
+                    </div>
+                </div>
+            </div>
+            <div class="code-block">
+                <div class="code-block-header">
+                    <div class="code-block-actions">
+                        <button class="toggle-code-btn">Afficher le code</button>
+                        <button class="copy-btn">Copier tout</button>
+                    </div>
+                </div>
+                <div class="code-content collapsed">
+                    <div class="code-lang-wrapper">
+                        <span class="code-lang">CSS</span>
+                        <button class="copy-block-btn">Copier</button>
+                    </div>
+                    <pre><code class="language-css">.wave-scroll .name-wrapper {
+    animation: wave-scroll 10s ease-in-out infinite;
+}
+
+@keyframes wave-scroll {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(calc(150px - 50%)); }
+    50% { transform: translateX(calc(300px - 100% - 32px)); }
+    75% { transform: translateX(calc(150px - 50%)); }
+}</code></pre>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>7. Machine à écrire</h2>
+            <div class="demo-container">
+                <div class="name-container typewriter">
+                    <div class="name-wrapper">
+                        <span class="name">Guillaume-Alexandre Tremblay-Beaulieu-Lafontaine</span>
+                    </div>
+                </div>
+            </div>
+            <div class="code-block">
+                <div class="code-block-header">
+                    <div class="code-block-actions">
+                        <button class="toggle-code-btn">Afficher le code</button>
+                        <button class="copy-btn">Copier tout</button>
+                    </div>
+                </div>
+                <div class="code-content collapsed">
+                    <div class="code-lang-wrapper">
+                        <span class="code-lang">CSS</span>
+                        <button class="copy-block-btn">Copier</button>
+                    </div>
+                    <pre><code class="language-css">.typewriter .name {
+    white-space: nowrap;
+    display: inline-block;
+    position: relative;
+}
+
+.typewriter .name::after {
+    content: '';
+    position: absolute;
+    right: -2px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background-color: #c9d1d9;
+    animation: blink 0.75s step-end infinite;
+}
+
+@keyframes blink {
+    50% { opacity: 0; }
+}</code></pre>
+                    <div class="code-lang-wrapper">
+                        <span class="code-lang">JavaScript</span>
+                        <button class="copy-block-btn">Copier</button>
+                    </div>
+                    <pre><code class="language-javascript">const typewriterContainers = document.querySelectorAll('.typewriter');
+typewriterContainers.forEach(container => {
+    const nameElement = container.querySelector('.name');
+    const fullText = nameElement.textContent;
+    const containerWidth = container.offsetWidth - 32;
+    
+    let charIndex = 0;
+    let isTyping = true;
+    
+    function typeWriter() {
+        if (isTyping) {
+            if (charIndex <= fullText.length) {
+                nameElement.textContent = fullText.substring(0, charIndex);
+                charIndex++;
+                setTimeout(typeWriter, 70);
+            } else {
+                isTyping = false;
+                setTimeout(typeWriter, 1500);
+            }
+        } else {
+            if (charIndex > 0) {
+                charIndex--;
+                nameElement.textContent = fullText.substring(0, charIndex);
+                setTimeout(typeWriter, 40);
+            } else {
+                isTyping = true;
+                setTimeout(typeWriter, 800);
+            }
+        }
+    }
+    typeWriter();
+});</code></pre>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>8. Focus + Défilement au survol</h2>
+            <div class="demo-container">
+                <div class="name-container focus-scroll">
+                    <div class="name-wrapper">
+                        <span class="name">Charlotte-Amélie de la Rochefoucauld-d'Anville</span>
+                    </div>
+                </div>
+            </div>
+            <div class="code-block">
+                <div class="code-block-header">
+                    <div class="code-block-actions">
+                        <button class="toggle-code-btn">Afficher le code</button>
+                        <button class="copy-btn">Copier tout</button>
+                    </div>
+                </div>
+                <div class="code-content collapsed">
+                    <div class="code-lang-wrapper">
+                        <span class="code-lang">CSS</span>
+                        <button class="copy-block-btn">Copier</button>
+                    </div>
+                    <pre><code class="language-css">.focus-scroll {
+    transition: transform 0.3s ease;
+}
+
+.focus-scroll:hover {
+    transform: scale(1.05);
+}
+
+.focus-scroll .name-wrapper {
+    transition: transform 2s ease-in-out;
+}
+
+.focus-scroll:hover .name-wrapper {
+    transform: translateX(calc(300px - 100% - 32px));
+}</code></pre>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>9. Slide-in gauche</h2>
+            <div class="demo-container">
+                <div class="name-container slide-in-left">
+                    <div class="name-wrapper">
+                        <span class="name">Édouard-Philippe de Villeneuve-Trémoille</span>
+                    </div>
+                </div>
+            </div>
+            <div class="code-block">
+                <div class="code-block-header">
+                    <div class="code-block-actions">
+                        <button class="toggle-code-btn">Afficher le code</button>
+                        <button class="copy-btn">Copier tout</button>
+                    </div>
+                </div>
+                <div class="code-content collapsed">
+                    <div class="code-lang-wrapper">
+                        <span class="code-lang">CSS</span>
+                        <button class="copy-block-btn">Copier</button>
+                    </div>
+                    <pre><code class="language-css">.slide-in-left .name-wrapper {
+    transform: translateX(-100%);
+    animation: slideIn 1s forwards;
+}
+
+@keyframes slideIn {
+    to { transform: translateX(0); }
+}</code></pre>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>10. Révélation au focus</h2>
+            <div class="demo-container">
+                <div class="name-container reveal-on-focus" tabindex="0">
+                    <div class="name-wrapper">
+                        <span class="name">Isabelle-Marie de la Tour d'Auvergne-Lauraguais</span>
+                    </div>
+                </div>
+            </div>
+            <div class="code-block">
+                <div class="code-block-header">
+                    <div class="code-block-actions">
+                        <button class="toggle-code-btn">Afficher le code</button>
+                        <button class="copy-btn">Copier tout</button>
+                    </div>
+                </div>
+                <div class="code-content collapsed">
+                    <div class="code-lang-wrapper">
+                        <span class="code-lang">CSS</span>
+                        <button class="copy-block-btn">Copier</button>
+                    </div>
+                    <pre><code class="language-css">.reveal-on-focus:focus {
+    outline: none;
+}
+
+.reveal-on-focus:focus .name-wrapper {
+    transform: translateX(calc(300px - 100% - 32px));
+    transition: transform 0.6s ease;
+}</code></pre>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Toggle code blocks
+        document.querySelectorAll('.toggle-code-btn').forEach(button => {
+            button.addEventListener('click', (e) => {
+                const codeBlock = e.target.closest('.code-block');
+                const codeContent = codeBlock.querySelector('.code-content');
+                const isCollapsed = codeContent.classList.contains('collapsed');
+                
+                if (isCollapsed) {
+                    codeContent.classList.remove('collapsed');
+                    e.target.textContent = 'Réduire le code';
+                } else {
+                    codeContent.classList.add('collapsed');
+                    e.target.textContent = 'Afficher le code';
+                }
+            });
+        });
+
+        // Copie du code
+        document.querySelectorAll('.copy-btn').forEach(button => {
+            button.addEventListener('click', (e) => {
+                const codeBlock = e.target.closest('.code-block');
+                const codeBlocks = codeBlock.querySelectorAll('code');
+                let allCode = '';
+                
+                codeBlocks.forEach((code, index) => {
+                    if (index > 0) allCode += '\n\n';
+                    allCode += code.textContent;
+                });
+                
+                navigator.clipboard.writeText(allCode).then(() => {
+                    e.target.textContent = 'Copié !';
+                    e.target.classList.add('copied');
+                    setTimeout(() => {
+                        e.target.textContent = 'Copier tout';
+                        e.target.classList.remove('copied');
+                    }, 2000);
+                });
+            });
+        });
+
+        // copy individual code blocks
+        document.querySelectorAll('.copy-block-btn').forEach(button => {
+            button.addEventListener('click', (e) => {
+                const wrapper = e.target.closest('.code-lang-wrapper');
+                const pre = wrapper.nextElementSibling;
+                const code = pre.querySelector('code');
+                
+                navigator.clipboard.writeText(code.textContent).then(() => {
+                    e.target.textContent = 'Copié !';
+                    e.target.classList.add('copied');
+                    setTimeout(() => {
+                        e.target.textContent = 'Copier';
+                        e.target.classList.remove('copied');
+                    }, 2000);
+                });
+            });
+        });
+
+        // Animation 3: Marquee fluide sans accoup
+        document.querySelectorAll('.marquee').forEach(container => {
+            const wrapper = container.querySelector('.name-wrapper');
+            const nameSpan = wrapper.querySelector('.name');
+            const nameWidth = nameSpan.offsetWidth;
+            const containerWidth = container.offsetWidth;
+
+            if (nameWidth > containerWidth) {
+                const cloneCount = Math.ceil(containerWidth / (nameWidth + 50)) + 1;
+                for (let i = 0; i < cloneCount; i++) {
+                    wrapper.appendChild(nameSpan.cloneNode(true));
+                }
+
+                let position = 0;
+                const speed = 0.5; // Vitesse de défilement
+
+                function animateMarquee() {
+                    position -= speed;
+                    // La largeur d'un item + le gap
+                    const singleElementWidth = nameWidth + 50;
+                    if (position <= -singleElementWidth) {
+                        position += singleElementWidth;
+                    }
+                    wrapper.style.transform = `translateX(${position}px)`;
+                    requestAnimationFrame(animateMarquee);
+                }
+                animateMarquee();
+            }
+        });
+
+    // Animation 6: Zoom calculé automatiquement
+        const zoomContainers = document.querySelectorAll('.zoom-out-in');
+        zoomContainers.forEach(container => {
+            const wrapper = container.querySelector('.name-wrapper');
+            const containerWidth = container.offsetWidth - 32; // padding
+            const textWidth = wrapper.offsetWidth;
+            
+            // Calculer le scale nécessaire pour tout afficher
+            const optimalScale = Math.min(1, containerWidth / textWidth);
+            
+            let scale = 1;
+            let growing = false;
+            
+            function animate() {
+                if (growing) {
+                    scale += 0.002;
+                    if (scale >= 1) {
+                        scale = 1;
+                        growing = false;
+                        setTimeout(() => growing = true, 2000);
+                    }
+                } else {
+                    scale -= 0.002;
+                    if (scale <= optimalScale) {
+                        scale = optimalScale;
+                        growing = true;
+                        setTimeout(() => growing = false, 2000);
+                    }
+                }
+                
+                wrapper.style.transform = `scale(${scale})`;
+                requestAnimationFrame(animate);
+            }
+            
+            animate();
+        });
+
+        // wire expand toggle buttons
+        document.querySelectorAll('.expand-toggle').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const card = e.target.closest('.card');
+                const expandable = card.querySelector('.expandable');
+                if (!expandable) return;
+                // animate width change smoothly by toggling class
+                expandable.classList.toggle('expanded');
+            });
+        });
+
+        // Animation 8: Machine à écrire avec défilement intelligent
+        const typewriterContainers = document.querySelectorAll('.typewriter');
+        typewriterContainers.forEach(container => {
+            const nameElement = container.querySelector('.name');
+            const fullText = nameElement.textContent;
+            const containerWidth = container.offsetWidth - 32;
+            
+            let charIndex = 0;
+            let isTyping = true;
+            let scrollOffset = 0;
+            
+            function typeWriter() {
+                if (isTyping) {
+                    if (charIndex <= fullText.length) {
+                        const displayText = fullText.substring(0, charIndex);
+                        nameElement.textContent = displayText;
+                        
+                        // Mesurer la largeur du texte actuel
+                        const tempSpan = document.createElement('span');
+                        tempSpan.style.visibility = 'hidden';
+                        tempSpan.style.position = 'absolute';
+                        tempSpan.style.whiteSpace = 'nowrap';
+                        tempSpan.style.font = window.getComputedStyle(nameElement).font;
+                        tempSpan.textContent = displayText;
+                        document.body.appendChild(tempSpan);
+                        const textWidth = tempSpan.offsetWidth;
+                        document.body.removeChild(tempSpan);
+                        
+                        // Si le texte dépasse, décaler vers la gauche
+                        if (textWidth > containerWidth - 20) {
+                            scrollOffset = containerWidth - textWidth - 20;
+                            nameElement.style.transform = `translateX(${scrollOffset}px)`;
+                        } else {
+                            nameElement.style.transform = 'translateX(0)';
+                        }
+                        
+                        charIndex++;
+                        setTimeout(typeWriter, 70);
+                    } else {
+                        isTyping = false;
+                        setTimeout(typeWriter, 1500);
+                    }
+                } else {
+                    if (charIndex > 0) {
+                        charIndex--;
+                        const displayText = fullText.substring(0, charIndex);
+                        nameElement.textContent = displayText;
+                        
+                        // Recalculer le décalage
+                        const tempSpan = document.createElement('span');
+                        tempSpan.style.visibility = 'hidden';
+                        tempSpan.style.position = 'absolute';
+                        tempSpan.style.whiteSpace = 'nowrap';
+                        tempSpan.style.font = window.getComputedStyle(nameElement).font;
+                        tempSpan.textContent = displayText;
+                        document.body.appendChild(tempSpan);
+                        const textWidth = tempSpan.offsetWidth;
+                        document.body.removeChild(tempSpan);
+                        
+                        if (textWidth > containerWidth - 20) {
+                            scrollOffset = containerWidth - textWidth - 20;
+                            nameElement.style.transform = `translateX(${scrollOffset}px)`;
+                        } else {
+                            nameElement.style.transform = 'translateX(0)';
+                        }
+                        
+                        setTimeout(typeWriter, 40);
+                    } else {
+                        isTyping = true;
+                        nameElement.style.transform = 'translateX(0)';
+                        setTimeout(typeWriter, 800);
+                    }
+                }
+            }
+            
+            typeWriter();
+        });
+    </script>
+</body>
+</html>
